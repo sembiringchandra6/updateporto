@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<title>Chandra Portofolio</title>
+
+<style>
+ul {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+
+}
+
+body { background: radial-gradient(circle at 20% 30%, rgb(0, 0, 0), transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(124, 112, 112, 0.5), transparent 25%),
+                #4f0303;
+    color: #eaeaea;
+    scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    width: 100%;
+    padding: 15px;
+    text-align: center;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+nav a {
+    margin: 0 15px;
+    color: #aaa;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #fff;
+}
+
+/* HERO */
+.hero-info {
+    position: absolute;
+    left: 80px;
+    bottom: 120px;
+
+    display: flex;
+    flex-direction: column; /* INI YANG BIKIN KE BAWAH */
+
+    gap: 12px;
+    z-index: 3;
+}
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #ccc;
+}
+.info-item:hover {
+     color: white;
+    transform: translateX(5px);
+    transition: 0.3s;
+}
+
+/* TEXT BESAR */
+.big-text {
+    position: absolute;
+    font-size: 120px;
+    font-weight: 800;
+    color: #d6cbb5;
+    letter-spacing: 5px;
+    
+     opacity: 0;
+    animation: fadeZoom 1.5s ease forwards;
+}
+@keyframes fadeZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* MASK TEXT */
+.mask-text {
+     text-shadow: 0 0 20px rgba(255,255,255,0.2);
+     color: transparent;
+    -webkit-text-stroke: 1px #fff;
+    position: absolute;
+    font-size: 120px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    z-index: 2;
+    background: url("foto-back.png") center/cover no-repeat;
+    
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* TEXT KECIL */
+.small-text {
+    position: absolute;
+    top: 80px;
+    left: 80px;
+    color: #888;
+    z-index: 3;
+}
+
+/* NAMA */
+.name {
+    position: absolute;
+    bottom: 50px;
+    left: 80px;
+    color: #888;
+}
+
+/* FOTO */
+.hero-image img {
+    width: 100%;
+    max-width: 400px;
+    z-index: 1;
+    animation: slideUp 2s ease forwards;
+}
+
+/* SECTION */
+section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0), transparent 70%);
+
+}
+
+/* BOX */
+.box {
+    max-width: 800px;
+    text-align: center;
+    animation: fadeUp 2s ease;
+}
+
+
+/* ANIMASI SLIDE UP*/
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SKILL */
+.skill {
+    margin: 10px 0;
+    text-align: left;
+}
+
+.bar {
+    background: #222;
+    border-radius: 5px;
+}
+
+.fill {
+    height: 10px;
+    background: #fff;
+}
+
+/* LIST */
+ul {
+    text-align: left;
+    color: #aaa;
+}
+/* ANIMASI SCROLL */
+.hidden {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.custom-name span {
+    position: absolute;
+    font-size: 60px;
+    font-weight: 700;
+    color: #d6cbb5;
+}
+
+/* ANIMASI NAMA (TIDAK HILANG) */
+.custom-name span {
+    position: absolute;
+    font-size: 60px;
+    font-weight: 700;
+    color: #d6cbb5;
+    opacity: 0;
+}
+
+/* posisi + animasi */
+.nama-kiri {
+    left: 150px;
+    top: 220px;
+    animation: slideLeft 1.2s ease forwards;
+}
+
+.nama-kanan-atas {
+    right: 150px;
+    top: 220px;
+    animation: slideRight 1.2s ease forwards;
+    animation-delay: 0.7s;
+}
+
+.nama-kanan-bawah {
+    right: 60px;
+    top: 450px;
+    animation: slideUp 0.8s ease forwards;
+    animation-delay: 1.5s;
+}
+
+/* KEYFRAMES */
+@keyframes slideLeft {
+    from {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideRight {
+    from {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    
+}
+.hero-info {
+    position: absolute;
+    left: 80px;
+    bottom: 80px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* 🔥 BIAR LURUS */
+    gap: 12px;
+}
+.info-item i {
+    width: 25px;        /* 🔥 ini kunci */
+    text-align: center;
+}
+.info-anim {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: muncul 1s ease forwards;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.info-anim:nth-child(1) { animation-delay: 0.5s; }
+.info-anim:nth-child(2) { animation-delay: 1s; }
+.info-anim:nth-child(3) { animation-delay: 1.5s; }
+.info-anim:nth-child(4) { animation-delay: 2s; }
+
+.title {
+    position: absolute;
+    left: 80px;
+    top: 380px; /* bebas atur */
+    color: #ccc;
+}
+.info-title {
+    opacity: 0;
+    transform: translateY(80px);
+    animation: muncul 1s ease forwards;
+}
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+#about {
+    position: relative;
+    min-height: 100vh
+    
+}
+#about p{
+    position: relative;
+    left: 30px;
+    margin-bottom: 50px;
+    line-height:1.8;
+    text-align: justify;
+}
+#about {
+    position: relative;
+    padding-bottom: 100px;
+}
+.line {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 2px;
+    background: white;
+    overflow: hidden;
+}
+.line.top {
+    top: 100px;   /* ubah sesuai selera */
+}
+.line.bottom {
+    bottom: 180px; /* ubah sesuai selera */
+}
+.line::after {
+    content: "";
+    position: absolute;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(213, 174, 102, 0.74), transparent);
+    animation: lineMove 3s linear infinite;
+}
+@keyframes lineMove {
+    0% {
+        left: -30%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+#about.box{
+   margin-left: 30px;
+    max-width: 700px;
+}  
+#about{
+     display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.about-container{
+    display: flex;
+    flex-direction: row; /* 🔥 WAJIB */
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+}
+.about-text{
+   flex: 4;
+   max-width: 700px;
+}
+/*FOTO FRAME ARCH*/
+.about-image{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+.arch-frame{
+     width: 280px;
+    height: 380px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 150px 150px 0 0;
+    padding: 15px;
+    position: relative;
+}
+/* INNER BORDER */
+.arch-frame::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 140px 140px 0 0;
+}
+
+/* FOTO */
+.arch-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 130px 130px 0 0;
+}
+/* AWAL (hidden state) */
+.fade-left {
+    opacity: 0;
+    transform: translateX(-50px);
+}
+
+.fade-right {
+    opacity: 0;
+    transform: translateX(50px);
+}
+
+/* SAAT MUNCUL */
+.show.fade-left {
+    opacity: 1;
+    transform: translateX(0);
+    transition: 1s ease;
+}
+
+.show.fade-right {
+    opacity: 1;
+    transform: translateX(0);
+    transition: 1s ease;
+}
+
+/* EDUCATION - FIX CENTER & JARAK */
+#education {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.education-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;          /* Jarak judul ↔ kotak */
+}
+
+.education-title {
+    font-size: 50px;
+    font-weight: 800;
+    color: #f6f6f6;
+    letter-spacing: 5px;
+    margin: 0;          /* Hapus margin besar */
+    width: 100%;
+}
+
+.education-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.education-left, .education-right {
+    flex: 1;
+    padding: 40px 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    max-width: 400px;
+}
+
+.education-left:hover, .education-right:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ANIMASI */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { opacity: 0; transform: translateY(40px); transition: all 1s ease; }
+.show .fade-up { animation: fadeUp 1s ease forwards;    
+}
+
+/* EXPERIENCE - FIT 1 HALAMAN */
+.experience-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;     /* Padding kecil */
+    text-align: center;
+    height: 100%;           /* Full height */
+}
+
+.section-title {
+    font-size: 50px;        /* Ukuran kecil */
+    color: #d6cbb5;
+    margin-bottom: 20px;    /* Margin kecil */
+    letter-spacing: 4px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+/* CARD KOMPAK */
+.experience-card {
+    max-width: 700px;
+    margin: 0 auto 20px;    /* Margin bawah kecil */
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 25px 35px;     /* Padding super kompak */
+    backdrop-filter: blur(20px);
+    transition: all 0.4s ease;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    height: calc(100% - 40px); /* Fill remaining space */
+}
+
+.experience-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.5s;
+}
+
+.experience-card:hover::before { left: 100%; }
+
+.experience-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* HEADER KOMPAK */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.card-header i {
+    font-size: 35px;        /* Icon kecil */
+    color: #d6cbb5;
+    width: 60px;
+    height: 60px;
+    background: rgba(214, 203, 181, 0.2);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-header h3 {
+    color: #fff;
+    font-size: 24px;        /* Font kecil */
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.card-header span {
+    color: #aaa;
+    font-size: 14px;        /* Font kecil */
+    display: block;
+    margin-top: 2px;
+}
+
+.card-date {
+    background: linear-gradient(135deg, #d6cbb5, #b89c7e);
+    color: #fff;
+    padding: 8px 18px;      /* Padding kecil */
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;        /* Font kecil */
+    margin-bottom: 15px;    /* Margin kecil */
+    display: inline-block;
+    box-shadow: 0 6px 20px rgba(214, 203, 181, 0.3);
+}
+
+/* LIST SUPER KOMPAK */
+.card-desc {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    color: #ddd;
+    font-size: 14px;        /* Font kecil */
+    line-height: 1.5;       /* Line height rapat */
+    max-height: 300px;      /* Batas tinggi */
+    overflow-y: auto;
+}
+
+.card-desc li {
+    padding: 6px 0;         /* Padding super kecil */
+    position: relative;
+    padding-left: 28px;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+.experience-card:hover .card-desc li {
+    opacity: 1;
+    padding-left: 34px;
+}
+
+.card-desc li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    top: 9px;               /* Posisi bullet rapat */
+    color: #d6cbb5;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* SCROLLBAR CUSTOM */
+.card-desc::-webkit-scrollbar {
+    width: 6px;
+}
+.card-desc::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+}
+.card-desc::-webkit-scrollbar-thumb {
+    background: #d6cbb5;
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .experience-wrapper { padding: 30px 15px; }
+    .experience-card { padding: 20px 25px; }
+    .section-title { font-size: 40px; margin-bottom: 15px; }
+    .card-header i { font-size: 30px; width: 50px; height: 50px; }
+    .card-header h3 { font-size: 20px; }
+}
+/* MOBILE RESPONSIVE - HP SEMUA UKURAN */
+@media (max-width: 1024px) {
+    .experience-wrapper { 
+        padding: 50px 25px; 
+        max-width: 95%; 
+    }
+    .experience-card { 
+        padding: 35px 40px; 
+        max-width: 100%; 
+    }
+    .section-title { 
+        font-size: 45px; 
+        margin-bottom: 25px; 
+        letter-spacing: 3px; 
+    }
+}
+
+@media (max-width: 768px) {
+    .experience-wrapper { 
+        padding: 40px 20px; 
+        min-height: 100vh; 
+    }
+    .section-title { 
+        font-size: 38px; 
+        margin-bottom: 20px; 
+        letter-spacing: 2px; 
+    }
+    .experience-card { 
+        padding: 30px 25px; 
+        border-radius: 20px; 
+        margin: 0 10px; 
+    }
+    
+    .card-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+    }
+    .card-header i { 
+        font-size: 40px; 
+        width: 70px; 
+        height: 70px; 
+    }
+    .card-header h3 { 
+        font-size: 24px; 
+        line-height: 1.3; 
+    }
+    .card-header span { font-size: 15px; }
+    
+    .card-date { 
+        padding: 10px 22px; 
+        font-size: 15px; 
+        margin-bottom: 25px; 
+    }
+    
+    .card-desc {
+        font-size: 15px;
+        line-height: 1.6;
+        text-align: justify;    /* Justify di HP */
+        column-count: 1;
+    }
+    .card-desc li {
+        padding: 10px 0;
+        padding-left: 35px;
+        margin-bottom: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .experience-wrapper { padding: 30px 15px; }
+    .section-title { 
+        font-size: 32px; 
+        margin-bottom: 18px; 
+    }
+    .experience-card { 
+        padding: 25px 20px; 
+        margin: 0 5px; 
+    }
+    .card-header i { 
+        font-size: 35px; 
+        width: 60px; 
+        height: 60px; 
+    }
+    .card-header h3 { font-size: 22px; }
+    .card-desc { font-size: 14px; }
+    .card-desc li { padding-left: 30px; }
+}
+
+/* FIX IPHONE & ANDROID */
+@supports (-webkit-touch-callout: none) {
+    .experience-card {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* PREVENT ZOOM ON INPUT (HP) */
+@media (hover: none) and (pointer: coarse) {
+    input, textarea, button { 
+        font-size: 16px; 
+        touch-action: manipulation; 
+    }
+}
+/* TAMBAHKAN DI ATAS media query */
+.experience-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 90vh;
+    box-sizing: border-box;     /* ✅ FIX HP */
+}
+
+.card-desc {
+    /* ... kode lama ... */
+    word-break: break-word;     /* ✅ Panjang text HP */
+    hyphens: auto;              /* ✅ Auto hyphen */
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#experience">Experience</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+<p class="small-text">Creative Portofolio</p>
+<h1 class="big-text">PORTOFOLIO</h1>
+<p class="custom-name">
+    <span class="nama-kiri">CHANDRA</span>
+    <span class="nama-kanan-atas">SETIADI</span>
+    <span class="nama-kanan-bawah">SEMBIRING</span>
+    </p>
+
+<p class="title">Undergraduate Engineering Manufacturing</p>
+<div class="hero-info">
+    <!--TELPON -->
+<a href="tel:0895321238514" class="info-item info-anim telp">
+    <i class="fas fa-phone"></i>
+    <span>0895321238514</span>
+    </a>
+    <!--LINKEDIN-->
+<a href="https://www.linkedin.com/in/chandra-setiadi-sembiring-309343288" target="_blank" class="info-item info-anim linkedin">
+    <i class="fab fa-linkedin"></i>
+    <span>https://www.linkedin.com/in/chandra-setiadi-sembiring-309343288</span>
+</a>
+    <!--EMAIL-->
+<a href="mailto:sembiringchandra6@gmail.com" class="info-item info-anim email">
+    <i class="fas fa-envelope"></i>
+    <span>sembiringchandra6@gmail.com</span>
+    </a>
+</div>
+
+<div class="hero-image">
+<img src=foto-back.png alt="foto-back">
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="hidden">
+<div class="about-container">
+    <!--GARIS-->
+    <div class="line top"></div>
+    <div class="line bottom"></div>
+    <div class="about-text fade-left hidden">
+<h1>About Me</h1>
+<p>Hi everyone... I am Chandra Setiadi Sembiring, currently I am a 6th semester student in the Manufacturing Engineering Technology Study Program, Faculty of Engineering, Jakarta State University. 
+    I have basic drawing skills using Inventor software and basic experience in operating lathes and CNC Turning Unit machines as one of the requirements to test my practical competency in doing college assignments. 
+    I also have experience operating CAM programs from Inventor using CNC routers in machine tool practicums and CNC practicums. 
+    In addition to the manufacturing industry, I also have a 2-month internship experience in the creative digital industry as a video editor. 
+    I also have a high interest in gaining experience and knowledge in the manufacturing production industry or machine maintenance. 
+    In addition, I am also very open to expanding my opportunities to join the digital creative industry..</p>
+</div>
+
+<div class="about-image fade-right hidden">
+    <div class="arch-frame">
+<img src="foto-back.png" alt="foto">
+<div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="hidden">
+    <div class="education-wrapper">
+        <!--JUDUL CENTER-->
+        <h1 class="education-title fade-up hidden">EDUCATION</h1>
+<div class="education-container">
+    <div class="education-left fade-left hidden">
+        <h3>SMAN 8 TAMBUN SELATAN</h3>
+        <p>High School</p>
+        <p>Tahun: 2020 - 2023</p>
+    </div>
+    
+    <div class="education-right fade-right hidden">
+        <h3>UNIVERSITAS NEGERI JAKARTA</h3>
+        <p>Manufacturing Engineering Technology</p>
+        <p>Semester 6 | 2023 - Present</p>
+    </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="hidden">
+<div class="experience-wrapper">
+    <h1 class="section-title fade-up hidden">EXPERIENCE</h1>
+    
+    <div class="timeline">
+        <!-- GARIS VERTIKAL -->
+        <div class="timeline-line"></div>
+        
+        <!-- CARD 1 -->
+        <div class="experience-card left fade-left hidden">
+            <div class="card-header">
+                <i class="fas fa-briefcase"></i>
+                <div>
+                    <h3>Video Editor</h3>
+                    <span>PT EMER INOVASI TEKNOLOGI</span>
+                </div>
+            </div>
+            <div class="card-date">Februari 2026 - Maret 2026</div>
+            <ul class="card-desc">
+                <li>Mengedit 3-5 konten video pendek per hari untuk platform TikTok menggunakan CapCut berdasarkan footage yang disediakan tim untuk mempromosikan produk brand sabun muka
+                <li>Mengembangkan dan mengedit konten video dengan pendekatan storytelling marketing (hook, problem, solution, call-to-action) guna meningkatkan engagement serta mendorong konversi melalui fitur product tagging (keranjang kuning)
+                <li>Menyusun caption yang menarik dan mengoptimalkan fitur TikTok seperti product tagging (keranjang kuning) untuk mendukung strategi pemasaran
+                <li>Melakukan evaluasi dan analisis data yang dihasilkan untuk memastikan video yang di upload bisa terus mengalami peningkatan dan diterima dari penonton
+                <li>Berkontribusi dalam peningkatan performa konten dengan total peningkatan ±13.9K views, serta menghasilkan 83 likes dan 59 shares selama periode internship
+                <li>Memahami alur kerja digital marketing berbasis TikTok serta sistem affiliate dalam mendukung penjualan produk.
+            </ul>
+        </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="hidden">
+<div class="box">
+<h1>Skills</h1>
+
+<div class="skill">
+<p>Video Editing</p>
+<div class="bar"><div class="fill" style="width:90%"></div></div>
+</div>
+
+<div class="skill">
+<p>Content Creation</p>
+<div class="bar"><div class="fill" style="width:85%"></div></div>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="hidden">
+<div class="box">
+<h1>Contact</h1>
+<p>Email: sembiringchandra6@gmail.com</p>
+</div>
+</section>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+});
+const hiddenElements = document.querySelectorAll(".hidden");
+hiddenElements.forEach((el) => observer.observe(el));
+</script>
+
+</body>
+</html>
